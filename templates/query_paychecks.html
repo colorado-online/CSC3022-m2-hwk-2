@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block main %}
+    <form method="POST">
+        {{ form.hidden_tag() }}
+        <label for="start_month">{{ form.start_month.label }}</label>
+        {{ form.start_month(size=20) }}
+
+        <label for="end_month">{{ form.end_month.label }}</label>
+        {{ form.end_month(size=20) }}
+
+        {{ form.submit() }}
+    </form>
+
+    {% if results %}
+        <h2>Paycheck Results</h2>
+        <table border="1">
+            <tr>
+                <th>Name</th>
+                <th>Pay Date</th>
+                <th>Gross Salary</th>
+                <th>Deductions</th>
+                <th>Net Salary</th>
+            </tr>
+            {% for row in results %}
+            <tr>
+                <td>{{ row['name'] }}</td>
+                <td>{{ row['pay_date'] }}</td>
+                <td>{{ row['gross_salary'] }}</td>
+                <td>{{ row['deductions'] }}</td>
+                <td>{{ row['net_salary'] }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    {% endif %}
+
+{% endblock %}
